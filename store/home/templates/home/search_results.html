@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <h4 class="mb-3">
+    {% if query %}
+      Search results for "<strong>{{ query }}</strong>"
+    {% else %}
+      Nothing entered .
+    {% endif %}
+  </h4>
+
+  <div class="row">
+    {% for product in page_obj %}
+      <div class="col-md-4 mb-4">
+        <div class="card  course-card">
+          
+          <div class="card-body">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="card-img-top">
+            <h5 class="card-title">{{ product.name }}</h5>
+              <p class="card-text">{{ product.intro|safe|truncatewords:20 }}</p>
+            <a href="{{ product.get_absolute_url }}" class="btn btn-outline-secondary">View</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No results found.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary ">
+  <div class="container-fluid">
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active " aria-current="page" href="{% url 'home:home' %}">Home</a>
+        </li>
+        
+        <li class="nav-item dropdown">
+          <a class="nav-link active dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" >
+            Categories
+          </a>
+          <ul class="dropdown-menu">
+            {% load mptt_tags %}
+            {% recursetree categories %} <!--It traverses the tree structure recursively and produces HTML output.-->
+              <li class="dropdown-submenu">
+                <a class="dropdown-item d-flex justify-content-between align-items-center" href="{% url 'courses:category_courses' node.slug %}">
+                  {{ node.name }}
+                  {% if not node.is_leaf_node %}
+                    <span class="submenu-toggle">&raquo;</span> <!-- Arrow next to category -->
+                  {% endif %}
+                </a>
+                {% if not node.is_leaf_node %}
+                  <ul class="dropdown-menu">
+                    {{ children }}
+                  </ul>
+                {% endif %}
+              </li>
+            {% endrecursetree %}
+          </ul>
+        </li>
+
+        {% if request.user.is_authenticated %}
+            <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url 'accounts:logout' %}">Logout</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url 'accounts:profile' %}">Profile</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url 'home:subscription' %}">Subscription</a>
+            </li>
+
+        {% else %}
+            <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url 'accounts:register'%}">Register</a>
+            </li>
+
+            <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url 'accounts:login'%}">Login</a>
+            </li>
+        {% endif %}
+
+      </ul>
+      <!--searchform-->
+      <form class="d-flex"  action="{% url 'home:search' %}" method="get">
+        {{ form.search }}
+        <input class="form-control me-2" type="search"  aria-label="Search" name="q"  value="{{ query|default:'' }}"/>
+        <button class="btn btn-outline-secondary" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>

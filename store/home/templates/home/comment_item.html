@@ -1,0 +1,30 @@
+<div class="comment-box border rounded p-3 mb-3">
+    <div class="d-flex justify-content-between"><!-- reply and comment detail -->
+        <p class="mb-1 fw-bold">@{{ comment.user.username }}</p>
+        <small class="text-muted">{{ comment.created|date:"Y-m-d H:i" }}</small>
+    </div>
+
+    <p>{{ comment.body }}</p>
+
+    <!-- reply button -->
+    <button type="button" class="btn btn-sm btn-outline-primary reply-btn" data-target="reply-box-{{ comment.id }}">
+        Reply
+    </button>
+
+    <!-- reply form -->
+    <div id="reply-box-{{ comment.id }}" class="reply-form mt-3" style="display:none;">
+        <form method="post" action="{% url 'home:add_reply' post.id comment.id %}">
+            {% csrf_token %}
+            <input type="hidden" name="parent_id" value="{{ comment.id }}">
+            <textarea name="body" rows="3" class="form-control" required></textarea>
+            <button type="submit" class="btn btn-success btn-sm mt-2">Send</button>
+        </form>
+    </div>
+
+    <!--   reply lists-->
+    <div class="ms-4 mt-3">
+        {% for reply in comment.replies_list %}
+            {% include 'home/comment_item.html' with comment=reply post=post %}
+        {% endfor %}
+    </div>
+</div>

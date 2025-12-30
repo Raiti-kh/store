@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+  <h3 class="mb-3">Edit Post</h3>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.media }}   <!--  for CKEditor  -->
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-outline-secondary">Save Changes</button>
+  </form>
+</div>
+{% endblock %}
